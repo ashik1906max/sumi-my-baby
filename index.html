@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Wife Sumi ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:"Segoe UI",sans-serif;
+color:white;
+overflow:hidden;
+background: black;
+}
+
+/* 💖 LOVE GRADIENT BACKGROUND */
+.bg{
+position:absolute;
+inset:0;
+z-index:-3;
+background: linear-gradient(135deg,#ff4d6d,#ff758c,#ff7eb3,#a18cd1);
+background-size:400% 400%;
+animation: gradientMove 10s ease infinite;
+filter: blur(0px);
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* 🌸 floating emojis */
+.emoji{
+position:absolute;
+font-size:24px;
+animation: floatUp linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh) scale(0.5); opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh) scale(1.5); opacity:0;}
+}
+
+/* container */
+.container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+/* glass card */
+.card{
+max-width:850px;
+padding:40px;
+background:rgba(255,255,255,0.08);
+backdrop-filter: blur(20px);
+border-radius:25px;
+box-shadow:0 0 80px rgba(255,0,100,0.25);
+}
+
+/* text */
+.text{
+font-size:24px;
+line-height:1.7;
+min-height:120px;
+text-shadow:0 0 10px #ff4d6d;
+}
+
+/* buttons */
+button{
+margin-top:10px;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+/* live */
+.live{
+margin-top:15px;
+font-size:14px;
+opacity:0.9;
+}
+
+/* final */
+.final{
+font-size:28px;
+line-height:1.8;
+color:#fff0f5;
+text-shadow:0 0 20px #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+  <div class="card">
+    <h2>🔒 Enter Password</h2>
+    <input type="password" id="pass" placeholder="Password" autocomplete="off">
+    <br>
+    <button onclick="login()">Unlock ❤️</button>
+    <p id="msg"></p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="mainBox" style="display:none;">
+  <div class="card">
+
+    <div id="text" class="text"></div>
+
+    <div class="live">
+💑 Together: <span id="relLive"></span><br>
+💍 Married: <span id="marLive"></span>
+    </div>
+
+    <button onclick="next()">Next ❤️</button>
+
+  </div>
+</div>
+
+<!-- PROPOSAL -->
+<div class="container" id="proposalBox" style="display:none;">
+  <div class="card">
+
+    <h2>💍 Final Question</h2>
+
+    <p style="font-size:20px;">
+    tumi ki amr bacchar ammu hbe? ❤️🥹
+    </p>
+
+    <button onclick="sayYes()">YES ❤️</button>
+    <button onclick="sayNo()">NO 💔</button>
+
+    <div id="reply" style="margin-top:20px;"></div>
+
+  </div>
+</div>
+
+<script>
+
+const PASSWORD="sumi2021";
+
+/* 💖 STORY */
+const story=[
+"💖 To my beloved wife Sumi ❤️",
+"You are my universe 🌍💍",
+"My heart only belongs to you ❤️",
+"You are my home 🏡🤍",
+"You are my forever soulmate ♾️",
+"I choose you every lifetime 💍",
+"You are my happiness 😊💖",
+"Without you I am nothing 🥺",
+"You are my dream come true 💫",
+"My love for you is endless 🌹",
+"💌 And now my final question..."
+];
+
+let i=0;
+
+/* LIVE TIME */
+const relStart=new Date("2021-06-19T00:00:00");
+const marStart=new Date("2025-11-17T00:00:00");
+
+function format(ms){
+let sec=Math.floor(ms/1000);
+let y=Math.floor(sec/(365*24*60*60)); sec%=365*24*60*60;
+let d=Math.floor(sec/(24*60*60)); sec%=24*60*60;
+let h=Math.floor(sec/3600); sec%=3600;
+let m=Math.floor(sec/60);
+let s=sec%60;
+return `${y}y ${d}d ${h}h ${m}m ${s}s`;
+}
+
+function update(){
+let now=new Date();
+document.getElementById("relLive").innerText=format(now-relStart);
+document.getElementById("marLive").innerText=format(now-marStart);
+}
+setInterval(update,1000);
+
+/* TYPE */
+function typeText(txt){
+let el=document.getElementById("text");
+el.innerHTML="";
+let i=0;
+let t=setInterval(()=>{
+el.innerHTML+=txt[i];
+i++;
+if(i>=txt.length) clearInterval(t);
+},30);
+}
+
+/* LOGIN FIXED */
+function login(){
+let p=document.getElementById("pass").value.trim();
+
+if(p===PASSWORD){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("mainBox").style.display="flex";
+typeText(story[0]);
+update();
+startEmojis();
+}
+else{
+document.getElementById("msg").innerText="❌ Wrong password";
+}
+}
+
+/* NEXT */
+function next(){
+i++;
+if(i<story.length){
+typeText(story[i]);
+}
+else{
+document.getElementById("mainBox").style.display="none";
+document.getElementById("proposalBox").style.display="flex";
+}
+}
+
+/* YES / NO */
+function sayYes(){
+document.getElementById("reply").innerHTML=`
+💖 Doctor + Engineer juti kintu best 💍<br>
+✨ mul kotha amrai best ❤️🔥<br>
+👩‍❤️‍👨 Forever us, always us 🌙
+`;
+}
+
+function sayNo(){
+document.getElementById("reply").innerHTML=`
+🥺 Even then… my heart still chooses you ❤️
+`;
+}
+
+/* 🌸 FLOATING EMOJIS */
+function startEmojis(){
+setInterval(()=>{
+let e=document.createElement("div");
+e.classList.add("emoji");
+const emojis=["❤️","💖","💕","💍","✨","🌹","🥰","💫"];
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(16+Math.random()*30)+"px";
+e.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>e.remove(),8000);
+},200);
+}
+
+</script>
+
+</body>
+</html>
